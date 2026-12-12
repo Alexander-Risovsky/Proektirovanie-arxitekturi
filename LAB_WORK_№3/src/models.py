@@ -9,9 +9,8 @@ class Base(DeclarativeBase):
 
 class Batch(Base):
     __tablename__ = 'batches'
-    __table_args__ = (UniqueConstraint('batch_key', 'file_hash'),)
     id: Mapped[int] = mapped_column(primary_key=True)
-    batch_key: Mapped[str] = mapped_column(String(200))
+    batch_key: Mapped[str] = mapped_column(String(200), unique=True)
     file_hash: Mapped[str] = mapped_column(String(64))
     content: Mapped[bytes] = mapped_column(LargeBinary)
     status: Mapped[str] = mapped_column(String(30), default='registered')
@@ -20,22 +19,15 @@ class Batch(Base):
 
 class Dialog(Base):
     __tablename__ = 'dialogs'
-    __table_args__ = (UniqueConstraint('batch_key', 'sample_id', 'content_hash'),)
+    __table_args__ = (UniqueConstraint("batch_id", "sample_id", "content_hash"))
     id: Mapped[int] = mapped_column(primary_key=True)
-    batch_key: Mapped[str] = mapped_column(String(200))
-    sample_id: Mapped[str] = mapped_column(String(200))
+    batch_id: Mapped[int] = mapped_column(ForeignKey("batches.id"), index=True)
     content_hash: Mapped[str] = mapped_column(String(64))
     business_id: Mapped[str] = mapped_column(String(200))
     segment: Mapped[str | None] = mapped_column(String(200))
     types: Mapped[list] = mapped_column(JSON, default=list)
     noise: Mapped[bool] = mapped_column(Boolean, default=False)
     status: Mapped[str] = mapped_column(String(30), default='pending')
-
-
-class BatchDialog(Base):
-    __tablename__ = 'batch_dialogs'
-    batch_id: Mapped[int] = mapped_column(ForeignKey('batches.id'), primary_key=True)
-    dialog_id: Mapped[int] = mapped_column(ForeignKey('dialogs.id'), primary_key=True)
 
 
 class Message(Base):

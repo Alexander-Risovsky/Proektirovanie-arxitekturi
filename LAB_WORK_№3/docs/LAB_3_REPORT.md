@@ -20,7 +20,7 @@
 
 ## Краткое описание выбранного варианта использования
 
-Product Owner Mindbox загружает подготовленный обезличенный JSONL-файл и получает идентификатор батча для проверки состояния обработки. Backend API регистрирует файл, а Pipeline Worker асинхронно нормализует и дедуплицирует диалоги, классифицирует обращения, извлекает и проверяет Evidence, формирует обоснованные Job и отдельно сохраняет предложенные решения. Сценарий выбран как основной для системы и позволяет показать взаимодействие двух контейнеров, доменных правил, LLM Adapter и хранилища. Граница программной реализации — завершение Pass 1: консолидация Opportunity и расчёт её показателей (FR-06–FR-07) остаются частью полного UC-01 из ЛР №1, но не реализуются в данной работе; пользовательские операции FR-08–FR-11 также вне среза.
+Продуктовая команда Mindbox получает большое количество разрозненных обращений клиентов и сотрудников поддержки, в которых содержатся сведения о потребностях и затруднениях пользователей продукта. Ручной анализ таких обращений затрудняет выявление повторяющихся проблем и сбор фактуры для принятия продуктовых решений. Product Owner Mindbox самостоятельно загружает подготовленные выгрузки диалогов и запускает обработку. Проектируемая система извлекает дословные свидетельства клиентского опыта (Evidence), формирует конкретные потребности (Job) и объединяет их в продуктовые возможности (Opportunity). Product Owner получает карту возможностей с проверяемыми цитатами и количественными показателями, сохраняя за собой право принимать решения о приоритетах. Основной интерфейс взаимодействия — MCP-сервер для работы через внешнего ИИ-агента; веб-интерфейс служит минимальной витриной результатов.
 
 ---
 
@@ -37,7 +37,7 @@ Product Owner Mindbox загружает подготовленный обезл
 
 ## 1. Диаграмма контейнеров
 
-Диаграмма C4-L2 из ЛР №2 сохраняет шесть контейнеров и внешние системы. Добавлен актор Product Owner Mindbox (SH-01), PostgreSQL изображён в виде цилиндра; янтарным контуром выделены **Backend API** и **Pipeline Worker**, код которых представлен далее. FR-12 отсутствует, MCP Gateway предоставляет четыре инструмента в соответствии с актуальным отчётом ЛР №2.
+Диаграмма C4-L2 из ЛР №2 сохраняет шесть контейнеров и внешние системы. Обводкой выделены **Backend API** и **Pipeline Worker**, код которых представлен далее.
 
 ![Диаграмма контейнеров](02-containers.png)
 
@@ -59,21 +59,21 @@ Backend API принимает JSONL, проверяет доступ, сохр�
 
 | № | Компонент | Роль | Функциональное требование | Файл с кодом |
 |---|---|---|---|---|
-| 1 | Batch Router | HTTP-загрузка, состояние и повторный запуск батча | FR-01 | [`src/api.py`](.../src/api.py) — `upload_batch`, `get_status`, `retry_batch` |
+| 1 | Batch Router | HTTP-загрузка, состояние и повторный запуск батча | FR-01 | [`src/api.py`](../src/api.py) — `upload_batch`, `get_status`, `retry_batch` |
 | 2 | Access Control | Проверка токена PO | FR-01, NFR-04 | [`src/api.py`](../src/api.py) — `require_po` |
-| 3 | Batch Service | Регистрация исходного файла и управление запуском | FR-01 | [`src/services.py`](.../src/services.py) — `BatchService` |
+| 3 | Batch Service | Регистрация исходного файла и управление запуском | FR-01 | [`src/services.py`](../src/services.py) — `BatchService` |
 | 4 | Task Publisher | Публикация двух задач Celery Chain | FR-01 | [`src/tasks.py`](.../src/tasks.py) — `publish` |
-| 5 | Repositories / UoW (Backend API) | Хранение батча и граница транзакции | FR-01 | [`src/repositories.py`](.../src/repositories.py) — `BatchRepository`; [`src/db.py`](.../src/db.py) |
-| 6 | Celery Task Dispatcher | Точки входа, повторные попытки, фиксация ошибок | FR-01–05 | [`src/tasks.py`](.../src/tasks.py) — `import_batch`, `extract_jobs` |
-| 7 | Import Service | Нормализация, хеширование и дедупликация | FR-01 | [`src/services.py`](.../src/services.py) — `ImportService`; [`src/domain.py`](.../src/domain.py) |
-| 8 | Pass 1 Orchestrator | Последовательная обработка диалога, контрольная точка | FR-02–05 | [`src/services.py`](.../src/services.py) — `Pass1Orchestrator` |
-| 9 | Evidence Extractor | Multi-label классификация, флаг шума и извлечение кандидатной фактуры | FR-02–03 | [`src/llm.py`](.../src/llm.py) — `EvidenceExtractor` |
-| 10 | Evidence Validator | Проверка автора, текста и позиции цитаты | FR-04 | [`src/domain.py`](.../src/domain.py) — `EvidenceValidator` |
-| 11 | Job Extractor | Формирование кандидатов Job и предложенных решений | FR-05 | [`src/llm.py`](.../src/llm.py) — `JobExtractor`; [`src/domain.py`](.../src/domain.py) — `job_review_reason` |
-| 12 | Repositories / UoW (Pipeline Worker) | Чтение и сохранение результатов, транзакции | FR-01–05 | [`src/repositories.py`](.../src/repositories.py), [`src/db.py`](.../src/db.py), [`src/models.py`](.../src/models.py) |
-| 13 | LLM Adapter | Единый транспорт, проверяемый структурированный ответ и заменяемый контракт | FR-02–03, FR-05, NFR-05 | [`src/llm.py`](.../src/llm.py) — `HttpLLMAdapter`, `EvidenceModel`, `JobModel` |
+| 5 | Repositories / UoW (Backend API) | Хранение батча и граница транзакции | FR-01 | [`src/repositories.py`](../src/repositories.py) — `BatchRepository`; [`src/db.py`](.../src/db.py) |
+| 6 | Celery Task Dispatcher | Точки входа, повторные попытки, фиксация ошибок | FR-01–05 | [`src/tasks.py`](../src/tasks.py) — `import_batch`, `extract_jobs` |
+| 7 | Import Service | Нормализация, хеширование и дедупликация | FR-01 | [`src/services.py`](../src/services.py) — `ImportService`; [`src/domain.py`](.../src/domain.py) |
+| 8 | Pass 1 Orchestrator | Последовательная обработка диалога, контрольная точка | FR-02–05 | [`src/services.py`](../src/services.py) — `Pass1Orchestrator` |
+| 9 | Evidence Extractor | Multi-label классификация, флаг шума и извлечение кандидатной фактуры | FR-02–03 | [`src/llm.py`](../src/llm.py) — `EvidenceExtractor` |
+| 10 | Evidence Validator | Проверка автора, текста и позиции цитаты | FR-04 | [`src/domain.py`](../src/domain.py) — `EvidenceValidator` |
+| 11 | Job Extractor | Формирование кандидатов Job и предложенных решений | FR-05 | [`src/llm.py`](../src/llm.py) — `JobExtractor`; [`src/domain.py`](../src/domain.py) — `job_review_reason` |
+| 12 | Repositories / UoW (Pipeline Worker) | Чтение и сохранение результатов, транзакции | FR-01–05 | [`src/repositories.py`](../src/repositories.py), [`src/db.py`](../src/db.py), [`src/models.py`](../src/models.py) |
+| 13 | LLM Adapter | Единый транспорт, проверяемый структурированный ответ и заменяемый контракт | FR-02–03, FR-05, NFR-05 | [`src/llm.py`](../src/llm.py) — `HttpLLMAdapter`, `EvidenceModel`, `JobModel` |
 
-Repositories / UoW — архитектурный компонент, а не универсальный класс. Внутри пять предметных репозиториев: `BatchRepository`, `DialogRepository` (включая его неизменяемые Message и связь с Batch), `EvidenceRepository`, `JobRepository` (включая JobEvidence и ProposedSolution) и `ReviewRepository`. Репозитории используют одну SQLAlchemy Session на транзакцию и не вызывают `commit()` самостоятельно; граница транзакции — `sessions.begin()` в прикладной операции. Job и Evidence записываются с контрольной точкой Dialog атомарно; LLM-запросы выполняются вне транзакций записи.
+Repositories / UoW — архитектурный компонент, а не универсальный класс. Внутри пять предметных репозиториев: `BatchRepository`, `DialogRepository`, `EvidenceRepository`, `JobRepository` и `ReviewRepository`. Репозитории используют одну SQLAlchemy Session на транзакцию и не вызывают `commit()` самостоятельно; граница транзакции — `sessions.begin()` в прикладной операции. Job и Evidence записываются с контрольной точкой Dialog атомарно; LLM-запросы выполняются вне транзакций записи.
 
 ---
 
@@ -147,62 +147,6 @@ with self.sessions.begin() as session:
 | **5.6 LSP — подстановка Барбары Лисков** | Контракты модели | [`tests/test_pipeline.py`](./tests/test_pipeline.py): `test_llm_contract`, `FakeLLM` и `HttpLLMAdapter` | Обе реализации возвращают `Extraction` и `JobExtraction` с одинаковой структурой; одинаковые контрактные проверки проходят для тестового и HTTP-адаптера с имитацией транспорта. |
 | **5.7 ISP — разделение интерфейсов** | Контракты EvidenceModel и JobModel | [`src/llm.py`](../src/llm.py): `EvidenceModel.extract_evidence`, `JobModel.extract_jobs` | Evidence Extractor зависит только от получения фактуры, Job Extractor — только от формирования потребностей. Каждый контракт соответствует реальному потребителю, без общего интерфейса со всеми операциями LLM. |
 | **5.8 DIP — инверсия зависимостей** | Конфигурация LLM и публикации задач | [`src/llm.py`](../src/llm.py): `llm: EvidenceModel` / `llm: JobModel`; [`src/services.py`](../src/services.py): `publish: Callable[[int], None]` | Службы не создают HTTP-клиент или Celery-брокер внутри прикладной операции; конкретный транспорт задаётся в точке сборки. Доменная валидация не зависит от HTTP и ORM. |
-
-### Запуск и проверка
-
-Требуется Python 3.11+, зависимости из [`requirements.txt`](./requirements.txt). Для локальных тестов без внешней инфраструктуры достаточно FastAPI, SQLAlchemy, HTTPX, Pydantic и pytest.
-
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -q
-```
-
-Проверено локально на SQLite с включёнными внешними ключами и тестовым LLM-адаптером, а также с имитацией HTTP-транспорта через HTTPX MockTransport:
-
-```text
-............                                                             [100%]
-12 passed in 1.06s
-```
-
-Проверки включают успешный HTTP-импорт, сохранение исходного текста, три повторных импорта без дубликатов, изменённый файл, ошибку цитаты и повторную проверку, недопустимого автора, низкую уверенность и неверные ссылки на Evidence, восстановление после сбоя на втором диалоге, откат некорректного импорта, отсутствие токена, недоступность брокера и общие контрактные проверки двух LLM-адаптеров. Результат тестов относится к выбранному срезу, а не ко всем NFR проекта.
-
-Для запуска с архитектурой ЛР №2 нужны работающие PostgreSQL, Redis и совместимый LLM API. Пример переменных окружения (значения URL, ключей и продуктового словаря задаются локально, в репозиторий секреты не помещаются):
-
-```bash
-export DATABASE_URL='postgresql+psycopg://user:password@localhost:5432/mindbox'
-export REDIS_URL='redis://localhost:6379/0'
-export PO_TOKEN='replace-with-local-token'
-export LLM_URL='https://your-provider.example/v1/chat/completions'
-export LLM_MODEL='your-model'
-export LLM_API_KEY='replace-with-local-key'
-export TAXONOMY_TAGS='["segments"]'
-export TAXONOMY_VERSION='demo-v1'
-export JOB_THRESHOLD='0.8'
-python -m src.init_db
-```
-
-В двух терминалах с одинаковыми переменными окружения:
-
-```bash
-uvicorn src.main:app --host 127.0.0.1 --port 8000
-```
-
-```bash
-celery -A src.tasks:celery_app worker --concurrency=1 --loglevel=INFO
-```
-
-Загрузка синтетического примера (вместо клиентской выгрузки):
-
-```bash
-curl -X POST 'http://127.0.0.1:8000/batches?batch_key=demo' \
-  -H "Authorization: Bearer $PO_TOKEN" \
-  -H 'Content-Type: application/x-ndjson' \
-  --data-binary @tests/example.jsonl
-```
-
-Состояние можно получить через `GET /batches/{batch_id}` с тем же токеном; `POST /batches/{batch_id}/retry` повторно ставит допустимую к повтору обработку. Использовать возвращённый идентификатор, а не предполагать, что он равен 1.
-
-**Границы проверки и проектные решения.** Реальный формат выгрузки и справочники заказчика в материалах ЛР №1–2 не специфицированы до уровня JSON Schema: для прототипа принят JSONL с полями `sample_id`, `business_id`, необязательным `segment` и массивом `messages` (`author`, `text`). Допустимые авторы фактуры — `business` и `csm`, позиции задаются индексами Unicode в Python с нуля, а порог уверенности 0,8 является настраиваемым допущением A-01. При любой неверной кандидатной цитате принят консервативный вариант: до повторной проверки не сохраняется весь набор Evidence и Job этого диалога, остальные диалоги не затронуты. Низкоуверенные кандидаты хранятся в ReviewItem для последующего ручного разбора; интерфейс такого разбора не реализуется. Используется один worker с concurrency=1; для нескольких одновременно пишущих worker потребуется отдельная проверка блокировок и идемпотентности. Фоновая доставка использует повторный запуск и контрольные точки, а не распределённую транзакцию между PostgreSQL и Redis. PostgreSQL, Redis/Celery и реальный внешний LLM API в среде проверки недоступны, поэтому реальная асинхронная доставка, поведение PostgreSQL и семантическое качество модели отдельно не проверены; приведённая конфигурация предназначена для запуска с этой инфраструктурой. PNG — превью из геометрии и подписей Draw.io, не экспорт штатным редактором; редактируемым источником служит `.drawio`.
 
 ---
 

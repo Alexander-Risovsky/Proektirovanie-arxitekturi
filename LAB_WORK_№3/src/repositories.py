@@ -8,8 +8,10 @@ class BatchRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def find(self, key: str, file_hash: str):
-        return self.session.scalar(select(Batch).where(Batch.batch_key == key, Batch.file_hash == file_hash))
+    def find(self, key: str):
+        return self.session.scalar(
+            select(Batch).where(Batch.batch_key == key)
+        )
 
     def get(self, batch_id: int):
         return self.session.get(Batch, batch_id)
@@ -33,12 +35,12 @@ class DialogRepository:
     def get(self, dialog_id: int):
         return self.session.get(Dialog, dialog_id)
 
-    def upsert(self, batch_key, data, digest):
+    def upsert(self, batch_id, data, digest):
         dialog = self.session.scalar(select(Dialog).where(
-            Dialog.batch_key == batch_key, Dialog.sample_id == data.sample_id,
+            Dialog.batch_id == batch_id, Dialog.sample_id == data.sample_id,
             Dialog.content_hash == digest))
         if dialog is None:
-            dialog = Dialog(batch_key=batch_key, sample_id=data.sample_id,
+            dialog = Dialog(batch_id=batch_id, sample_id=data.sample_id,
                             content_hash=digest, business_id=data.business_id, segment=data.segment)
             self.session.add(dialog)
             self.session.flush()
@@ -51,7 +53,13 @@ class DialogRepository:
             self.session.add(BatchDialog(batch_id=batch_id, dialog_id=dialog_id))
 
     def for_batch(self, batch_id: int):
-        return list(self.session.scalars(select(Dialog).join(BatchDialog).where(BatchDialog.batch_id == batch_id).order_by(Dialog.id)))
+        return list(
+            self.session.scalars(
+                select(Dialog)
+                .where(Dialog.batch_id == batch_id)
+                .order_by(Dialog.id)
+            )
+        )
 
     def messages(self, dialog_id: int) -> list[dict]:
         rows = self.session.scalars(select(Message).where(Message.dialog_id == dialog_id).order_by(Message.position))
@@ -100,5 +108,9 @@ class ReviewRepository:
                               for reason, payload in issues])
 
     def has_for_batch(self, batch_id: int) -> bool:
-        return self.session.scalar(select(ReviewItem.id).join(BatchDialog, BatchDialog.dialog_id == ReviewItem.dialog_id)
-                                   .where(BatchDialog.batch_id == batch_id).limit(1)) is not None
+        return self.session.scalar(
+            select(ReviewItem.id)
+            .join(Dialog, Dialog.id == ReviewItem.dialog_id)
+            .where(Dialog.batch_id == batch_id)
+            .limit(1)
+        ) is not None
