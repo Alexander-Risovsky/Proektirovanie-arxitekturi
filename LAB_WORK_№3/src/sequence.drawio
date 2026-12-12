@@ -1,0 +1,945 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram name="01 · HTTP" id="01HTTP">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2350" pageHeight="2134" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UC-01 · Регистрация JSONL и запуск цепочки" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="12" width="2290" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Часть 1/3 · Backend API · HTTP 202 не означает завершения обработки." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="30" y="52" width="2290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="frame3" value="alt [токен недействителен — запрос завершается]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="272" y="309" width="746" height="257" as="geometry" />
+        </mxCell>
+        <mxCell id="frame15" value="alt [новый файл / версия]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="777" width="746" height="296" as="geometry" />
+        </mxCell>
+        <mxCell id="frame27" value="opt [registered / failed]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="1245" width="1276" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="po" value="Product Owner&lt;br&gt;Mindbox" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#083F75;strokeColor=#5B8EAF;fontColor=white;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="7" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Web UI" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#165A8D;strokeColor=#5B8EAF;fontColor=white;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="272" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Batch Router" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="537" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Access Control" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="802" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="Batch Service" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="Repositories / UoW&lt;br&gt;BatchRepository" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1332" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Database&lt;br&gt;PostgreSQL" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=cylinder3;boundedLbl=1;size=14;fillColor=#165A8D;strokeColor=#083F75;fontColor=#FFFFFF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1605" y="90" width="200" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="dblife" value="" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=line;direction=south;strokeColor=#506274;dashed=1;dashPattern=6 6;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1704" y="172" width="2" height="1937" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" value="Task Publisher" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1862" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Message Broker&lt;br&gt;Redis" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#165A8D;strokeColor=#5B8EAF;fontColor=white;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="2127" y="90" width="216" height="2019" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" source="po" target="ui" value="Выбрать JSONL (batch_key, файл)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.05794947994056464;exitPerimeter=0;entryX=0.5;entryY=0.05794947994056464;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" source="ui" target="api" value="POST /batches?batch_key=key (content, token)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.07726597325408618;exitPerimeter=0;entryX=0.5;entryY=0.07726597325408618;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" source="api" target="auth" value="require_po(authorization)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.09658246656760773;exitPerimeter=0;entryX=0.5;entryY=0.09658246656760773;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" source="auth" target="api" value="HTTPException(401)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.1352154531946508;exitPerimeter=0;entryX=0.5;entryY=0.1352154531946508;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" source="api" target="ui" value="401 Unauthorized" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.15453194650817237;exitPerimeter=0;entryX=0.5;entryY=0.15453194650817237;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" source="ui" target="po" value="Доступ отклонён" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.1738484398216939;exitPerimeter=0;entryX=0.5;entryY=0.1738484398216939;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sep7" edge="1" parent="1" value="[токен действителен]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;endArrow=none;dashed=1;labelBackgroundColor=#FFFFFF;align=left;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="480" as="sourcePoint" />
+            <mxPoint x="1018" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" source="auth" target="api" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.212481426448737;exitPerimeter=0;entryX=0.5;entryY=0.212481426448737;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" source="api" target="svc" value="register(batch_key, content)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.2511144130757801;exitPerimeter=0;entryX=0.5;entryY=0.2511144130757801;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" source="svc" target="repo" value="find(key, sha256(content))" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.2704309063893016;exitPerimeter=0;entryX=0.5;entryY=0.2704309063893016;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" source="repo" target="dblife" value="SELECT batches WHERE key, file_hash" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.2897473997028232;exitPerimeter=0;entryX=0.5;entryY=0.2596799173980382;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" source="dblife" target="repo" value="Batch | None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.2798141455859577;exitPerimeter=0;entryX=0.5;entryY=0.30906389301634474;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" source="repo" target="svc" value="Batch | None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.32838038632986627;exitPerimeter=0;entryX=0.5;entryY=0.32838038632986627;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" source="svc" target="repo" value="add(key, digest, content)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.36701337295690933;exitPerimeter=0;entryX=0.5;entryY=0.36701337295690933;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" source="repo" target="dblife" value="INSERT Batch; flush()" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.3863298662704309;exitPerimeter=0;entryX=0.5;entryY=0.36035105833763553;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" source="dblife" target="repo" value="batch_id" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.38048528652555497;exitPerimeter=0;entryX=0.5;entryY=0.40564635958395245;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" source="repo" target="svc" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.424962852897474;exitPerimeter=0;entryX=0.5;entryY=0.424962852897474;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sep20" edge="1" parent="1" value="[та же версия]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;endArrow=none;dashed=1;labelBackgroundColor=#FFFFFF;align=left;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1067" y="987" as="sourcePoint" />
+            <mxPoint x="1813" y="987" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note21" value="Существующий Batch переиспользуется; уникальный ключ исключает дубль." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="1012" width="730" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="m23" source="svc" target="repo" value="Выход из sessions.begin()" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5022288261515602;exitPerimeter=0;entryX=0.5;entryY=0.5022288261515602;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" source="repo" target="dblife" value="COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5215453194650818;exitPerimeter=0;entryX=0.5;entryY=0.5012906556530717;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m25" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5214248838409912;exitPerimeter=0;entryX=0.5;entryY=0.5408618127786032;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m26" source="repo" target="svc" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5601783060921248;exitPerimeter=0;entryX=0.5;entryY=0.5601783060921248;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28" source="svc" target="pub" value="publish(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5988112927191679;exitPerimeter=0;entryX=0.5;entryY=0.5988112927191679;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m29" source="pub" target="redis" value="chain(import_batch.si(id), extract_jobs.si(id)).apply_async()" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6181277860326895;exitPerimeter=0;entryX=0.5;entryY=0.6181277860326895;entryPerimeter=0;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30" source="redis" target="pub" value="ACK публикации" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.637444279346211;exitPerimeter=0;entryX=0.5;entryY=0.637444279346211;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" source="pub" target="svc" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6567607726597325;exitPerimeter=0;entryX=0.5;entryY=0.6567607726597325;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" source="svc" target="api" value="batch_state(batch)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6953937592867756;exitPerimeter=0;entryX=0.5;entryY=0.6953937592867756;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" source="api" target="ui" value="202 {batch_id, status, error}" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7147102526002972;exitPerimeter=0;entryX=0.5;entryY=0.7147102526002972;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m35" source="ui" target="po" value="Батч принят" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7340267459138187;exitPerimeter=0;entryX=0.5;entryY=0.7340267459138187;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note36" value="ref · Части 2–3: Worker выполняет Import → Pass 1 по batch_id." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1597" width="2055" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="m37" source="ui" target="api" value="GET /batches/{batch_id} (token)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7726597325408618;exitPerimeter=0;entryX=0.5;entryY=0.7726597325408618;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m38" source="api" target="auth" value="require_po(authorization)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7919762258543833;exitPerimeter=0;entryX=0.5;entryY=0.7919762258543833;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39" source="auth" target="api" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8112927191679049;exitPerimeter=0;entryX=0.5;entryY=0.8112927191679049;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m40" source="api" target="svc" value="status(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8306092124814265;exitPerimeter=0;entryX=0.5;entryY=0.8306092124814265;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m41" source="svc" target="repo" value="get(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.849925705794948;exitPerimeter=0;entryX=0.5;entryY=0.849925705794948;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m42" source="repo" target="dblife" value="SELECT Batch(id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8692421991084696;exitPerimeter=0;entryX=0.5;entryY=0.8637067630356221;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m43" source="dblife" target="repo" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8838409912235415;exitPerimeter=0;entryX=0.5;entryY=0.888558692421991;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44" source="repo" target="svc" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9078751857355126;exitPerimeter=0;entryX=0.5;entryY=0.9078751857355126;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m45" source="svc" target="api" value="batch_state(batch)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9271916790490342;exitPerimeter=0;entryX=0.5;entryY=0.9271916790490342;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m46" source="api" target="ui" value="200 {status: completed | needs_review | failed | ...}" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9465081723625557;exitPerimeter=0;entryX=0.5;entryY=0.9465081723625557;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m47" source="ui" target="po" value="Состояние обработки" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9658246656760773;exitPerimeter=0;entryX=0.5;entryY=0.9658246656760773;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 · Import" id="02Import">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1290" pageHeight="1861" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UC-01 · Нормализация и дедупликация" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="12" width="1230" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Часть 2/3 · Celery Task Dispatcher / Import Service · тот же batch_id." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="30" y="52" width="1230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="frame23" value="opt [неизвестная версия Dialog]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="802" y="1089" width="481" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="frame17" value="loop [каждая непустая строка JSONL]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="855" width="746" height="608" as="geometry" />
+        </mxCell>
+        <mxCell id="frame6" value="alt [импорт уже выполнен]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="426" width="746" height="1232" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Message Broker&lt;br&gt;Redis" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#165A8D;strokeColor=#5B8EAF;fontColor=white;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="7" y="90" width="216" height="1746" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" value="Celery Task&lt;br&gt;Dispatcher" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="272" y="90" width="216" height="1746" as="geometry" />
+        </mxCell>
+        <mxCell id="imp" value="Import Service" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="537" y="90" width="216" height="1746" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="Repositories / UoW&lt;br&gt;Batch / Dialog" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="802" y="90" width="216" height="1746" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Database&lt;br&gt;PostgreSQL" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=cylinder3;boundedLbl=1;size=14;fillColor=#165A8D;strokeColor=#083F75;fontColor=#FFFFFF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="90" width="200" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="dblife" value="" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=line;direction=south;strokeColor=#506274;dashed=1;dashPattern=6 6;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1174" y="172" width="2" height="1664" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" source="redis" target="dispatch" value="import_batch(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.06701030927835051;exitPerimeter=0;entryX=0.5;entryY=0.06701030927835051;entryPerimeter=0;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" source="dispatch" target="imp" value="import_batch(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.08934707903780069;exitPerimeter=0;entryX=0.5;entryY=0.08934707903780069;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" source="imp" target="repo" value="BatchRepository.get(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.11168384879725086;exitPerimeter=0;entryX=0.5;entryY=0.11168384879725086;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" source="repo" target="dblife" value="SELECT Batch(id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.13402061855670103;exitPerimeter=0;entryX=0.5;entryY=0.09134615384615384;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" source="dblife" target="repo" value="Batch (content, key, status)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.11478365384615384;exitPerimeter=0;entryX=0.5;entryY=0.1563573883161512;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" source="repo" target="imp" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.17869415807560138;exitPerimeter=0;entryX=0.5;entryY=0.17869415807560138;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note7" value="import_batch возвращает None; прежние Dialog не изменяются." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="545" y="466" width="730" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sep8" edge="1" parent="1" value="[импорт требуется]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;endArrow=none;dashed=1;labelBackgroundColor=#FFFFFF;align=left;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="537" y="519" as="sourcePoint" />
+            <mxPoint x="1283" y="519" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" source="imp" target="repo" value="BatchRepository.set_status(id, importing)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.26804123711340205;exitPerimeter=0;entryX=0.5;entryY=0.26804123711340205;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" source="repo" target="dblife" value="UPDATE Batch; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.29037800687285226;exitPerimeter=0;entryX=0.5;entryY=0.25540865384615385;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.27884615384615385;exitPerimeter=0;entryX=0.5;entryY=0.3127147766323024;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" source="repo" target="imp" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.33505154639175255;exitPerimeter=0;entryX=0.5;entryY=0.33505154639175255;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" source="imp" target="repo" value="BatchRepository.get(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.35738831615120276;exitPerimeter=0;entryX=0.5;entryY=0.35738831615120276;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" source="repo" target="dblife" value="SELECT Batch(id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.3797250859106529;exitPerimeter=0;entryX=0.5;entryY=0.34915865384615385;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" source="dblife" target="repo" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.37259615384615385;exitPerimeter=0;entryX=0.5;entryY=0.4020618556701031;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" source="repo" target="imp" value="Batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.42439862542955326;exitPerimeter=0;entryX=0.5;entryY=0.42439862542955326;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" source="imp" target="imp" value="model_validate_json(line)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.4690721649484536;exitPerimeter=0;entryX=0.5;entryY=0.4765177548682703;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="730" y="909" />
+              <mxPoint x="730" y="922" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" source="imp" target="imp" value="content_hash(data)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.49140893470790376;exitPerimeter=0;entryX=0.5;entryY=0.4988545246277205;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="730" y="948" />
+              <mxPoint x="730" y="961" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" source="imp" target="repo" value="DialogRepository.upsert(batch_key, data, digest)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5137457044673539;exitPerimeter=0;entryX=0.5;entryY=0.5137457044673539;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" source="repo" target="dblife" value="SELECT Dialog(key, sample_id, digest)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5360824742268041;exitPerimeter=0;entryX=0.5;entryY=0.5132211538461539;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m22" source="dblife" target="repo" value="Dialog | None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5366586538461539;exitPerimeter=0;entryX=0.5;entryY=0.5584192439862543;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" source="repo" target="dblife" value="INSERT Dialog; INSERT Message[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6030927835051546;exitPerimeter=0;entryX=0.5;entryY=0.5835336538461539;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m25" source="dblife" target="repo" value="dialog_id" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6069711538461539;exitPerimeter=0;entryX=0.5;entryY=0.6254295532646048;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m27" source="repo" target="imp" value="dialog_id" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6701030927835051;exitPerimeter=0;entryX=0.5;entryY=0.6701030927835051;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28" source="imp" target="repo" value="DialogRepository.attach(batch_id, dialog_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6924398625429553;exitPerimeter=0;entryX=0.5;entryY=0.6924398625429553;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m29" source="repo" target="dblife" value="SELECT / INSERT BatchDialog(batch_id, dialog_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7147766323024055;exitPerimeter=0;entryX=0.5;entryY=0.7007211538461539;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7241586538461539;exitPerimeter=0;entryX=0.5;entryY=0.7371134020618557;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" source="repo" target="imp" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7594501718213058;exitPerimeter=0;entryX=0.5;entryY=0.7594501718213058;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" source="imp" target="repo" value="BatchRepository.set_status(id, imported)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8041237113402062;exitPerimeter=0;entryX=0.5;entryY=0.8041237113402062;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" source="repo" target="dblife" value="UPDATE Batch; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8264604810996563;exitPerimeter=0;entryX=0.5;entryY=0.8179086538461539;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m35" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8413461538461539;exitPerimeter=0;entryX=0.5;entryY=0.8487972508591065;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m36" source="repo" target="imp" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8711340206185567;exitPerimeter=0;entryX=0.5;entryY=0.8711340206185567;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m38" source="imp" target="dispatch" value="None (импорт завершён)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.915807560137457;exitPerimeter=0;entryX=0.5;entryY=0.915807560137457;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39" source="dispatch" target="redis" value="Продолжение chain: extract_jobs(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9381443298969072;exitPerimeter=0;entryX=0.5;entryY=0.9381443298969072;entryPerimeter=0;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note40" value="При ошибке JSONL транзакция импорта откатывается; задача завершается failed." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="15" y="1753" width="1260" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 · Pass 1" id="03Pass1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2615" pageHeight="2797" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UC-01 · Классификация, Evidence, валидация и Job" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="12" width="2555" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Часть 3/3 · Pipeline Worker · LLM-вызовы вне транзакций записи; Pass 2 не выполняется." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="30" y="52" width="2555" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="frame18" value="loop [каждая кандидатная цитата]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="894" width="746" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="frame28" value="opt [valid не пуст]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="1284" width="1541" height="296" as="geometry" />
+        </mxCell>
+        <mxCell id="frame42" value="opt [accepted Job]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="1830" width="2071" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="frame22" value="alt [невалидная цитата / автор / метка]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="1050" width="2071" height="1193" as="geometry" />
+        </mxCell>
+        <mxCell id="frame6" value="loop [каждый необработанный Dialog]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=rectangle;fillColor=none;strokeColor=#5B8EAF;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontColor=#18364D;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="537" y="426" width="2071" height="1856" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Message Broker&lt;br&gt;Redis" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#165A8D;strokeColor=#5B8EAF;fontColor=white;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="7" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" value="Celery Task&lt;br&gt;Dispatcher" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="272" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="Pass 1&lt;br&gt;Orchestrator" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="537" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="Evidence&lt;br&gt;Extractor" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="802" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="val" value="Evidence&lt;br&gt;Validator" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="job" value="Job Extractor" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1332" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="llma" value="LLM Adapter" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1597" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" value="LLM Provider" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#EEF1F4;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="1862" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="Repositories / UoW&lt;br&gt;предметные репозитории" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=umlLifeline;perimeter=lifelinePerimeter;size=82;fillColor=#E7F1F8;strokeColor=#5B8EAF;fontColor=#18364D;fontSize=15;fontStyle=1;align=center;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="2127" y="90" width="216" height="2682" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Database&lt;br&gt;PostgreSQL" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=cylinder3;boundedLbl=1;size=14;fillColor=#165A8D;strokeColor=#083F75;fontColor=#FFFFFF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2400" y="90" width="200" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="dblife" value="" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;shape=line;direction=south;strokeColor=#506274;dashed=1;dashPattern=6 6;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2499" y="172" width="2" height="2600" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" source="redis" target="dispatch" value="extract_jobs(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.0436241610738255;exitPerimeter=0;entryX=0.5;entryY=0.0436241610738255;entryPerimeter=0;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" source="dispatch" target="p1" value="run(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.058165548098434;exitPerimeter=0;entryX=0.5;entryY=0.058165548098434;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" source="p1" target="repo" value="BatchRepository.get(id); DialogRepository.for_batch(id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.07270693512304251;exitPerimeter=0;entryX=0.5;entryY=0.07270693512304251;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" source="repo" target="dblife" value="SELECT Batch, Dialog JOIN BatchDialog; UPDATE status=analysing" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.087248322147651;exitPerimeter=0;entryX=0.5;entryY=0.05846153846153846;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" source="dblife" target="repo" value="Batch, Dialog[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.07346153846153847;exitPerimeter=0;entryX=0.5;entryY=0.1017897091722595;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" source="repo" target="p1" value="Dialog[] (обработанные пропускаются)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.116331096196868;exitPerimeter=0;entryX=0.5;entryY=0.116331096196868;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" source="p1" target="p1" value="process_dialog(dialog_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.14541387024608501;exitPerimeter=0;entryX=0.5;entryY=0.15026099925428785;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="730" y="480" />
+              <mxPoint x="730" y="493" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" source="p1" target="repo" value="DialogRepository.get(id); messages(id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.1599552572706935;exitPerimeter=0;entryX=0.5;entryY=0.1599552572706935;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" source="repo" target="dblife" value="SELECT Dialog, Message ORDER BY position" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.174496644295302;exitPerimeter=0;entryX=0.5;entryY=0.14846153846153845;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" source="dblife" target="repo" value="Dialog, Message[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.16346153846153846;exitPerimeter=0;entryX=0.5;entryY=0.1890380313199105;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" source="repo" target="p1" value="messages" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.203579418344519;exitPerimeter=0;entryX=0.5;entryY=0.203579418344519;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" source="p1" target="ext" value="extract(messages)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.2181208053691275;exitPerimeter=0;entryX=0.5;entryY=0.2181208053691275;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" source="ext" target="llma" value="extract_evidence(messages, tags)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.232662192393736;exitPerimeter=0;entryX=0.5;entryY=0.232662192393736;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" source="llma" target="llm" value="POST chat/completions (schema, messages, tags)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.24720357941834453;exitPerimeter=0;entryX=0.5;entryY=0.24720357941834453;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" source="llm" target="llma" value="JSON: types, noise, evidence[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.26174496644295303;exitPerimeter=0;entryX=0.5;entryY=0.26174496644295303;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" source="llma" target="ext" value="Extraction" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.27628635346756153;exitPerimeter=0;entryX=0.5;entryY=0.27628635346756153;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" source="ext" target="p1" value="Extraction" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.29082774049217003;exitPerimeter=0;entryX=0.5;entryY=0.29082774049217003;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" source="p1" target="val" value="validate(candidate, messages)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.319910514541387;exitPerimeter=0;entryX=0.5;entryY=0.319910514541387;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" source="val" target="p1" value="None | reason" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.3344519015659955;exitPerimeter=0;entryX=0.5;entryY=0.3344519015659955;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" source="p1" target="repo" value="ReviewRepository.replace(id, issues); DialogRepository.save_analysis(id, types, noise, invalid_evidence)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.378076062639821;exitPerimeter=0;entryX=0.5;entryY=0.378076062639821;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" source="repo" target="dblife" value="DELETE/INSERT ReviewItem; UPDATE Dialog; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.3926174496644295;exitPerimeter=0;entryX=0.5;entryY=0.37346153846153846;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m25" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.38846153846153847;exitPerimeter=0;entryX=0.5;entryY=0.407158836689038;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m26" source="repo" target="p1" value="None (Evidence и Job не записаны)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.4217002237136465;exitPerimeter=0;entryX=0.5;entryY=0.4217002237136465;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sep27" edge="1" parent="1" value="[все кандидатные цитаты валидны]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;endArrow=none;dashed=1;labelBackgroundColor=#FFFFFF;align=left;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="537" y="1260" as="sourcePoint" />
+            <mxPoint x="2608" y="1260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m29" source="p1" target="job" value="extract(valid)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.465324384787472;exitPerimeter=0;entryX=0.5;entryY=0.465324384787472;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30" source="job" target="llma" value="extract_jobs(evidence)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.4798657718120805;exitPerimeter=0;entryX=0.5;entryY=0.4798657718120805;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" source="llma" target="llm" value="POST chat/completions (schema, validated evidence)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.49440715883668906;exitPerimeter=0;entryX=0.5;entryY=0.49440715883668906;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" source="llm" target="llma" value="JSON: jobs[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5089485458612976;exitPerimeter=0;entryX=0.5;entryY=0.5089485458612976;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" source="llma" target="job" value="JobExtraction" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5234899328859061;exitPerimeter=0;entryX=0.5;entryY=0.5234899328859061;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" source="job" target="p1" value="JobCandidate[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5380313199105146;exitPerimeter=0;entryX=0.5;entryY=0.5380313199105146;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m36" source="p1" target="p1" value="job_review_reason(candidate, len(valid), threshold)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5671140939597316;exitPerimeter=0;entryX=0.5;entryY=0.5719612229679344;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="730" y="1611" />
+              <mxPoint x="730" y="1624" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note37" value="Недостаточная уверенность или некорректные ссылки → issues; без создания такой Job." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="545" y="1636" width="1525" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="m38" source="p1" target="repo" value="EvidenceRepository.add(message_id, candidate, taxonomy_version)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.5961968680089486;exitPerimeter=0;entryX=0.5;entryY=0.5961968680089486;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39" source="repo" target="dblife" value="INSERT Evidence[]; flush()" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.610738255033557;exitPerimeter=0;entryX=0.5;entryY=0.5984615384615385;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m40" source="dblife" target="repo" value="evidence_id[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6134615384615385;exitPerimeter=0;entryX=0.5;entryY=0.6252796420581656;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m41" source="repo" target="p1" value="evidence_id[]" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.639821029082774;exitPerimeter=0;entryX=0.5;entryY=0.639821029082774;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m43" source="p1" target="repo" value="JobRepository.add(dialog_id, candidate, evidence_ids)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.668903803131991;exitPerimeter=0;entryX=0.5;entryY=0.668903803131991;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44" source="repo" target="dblife" value="INSERT Job, JobEvidence, ProposedSolution" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6834451901565995;exitPerimeter=0;entryX=0.5;entryY=0.6734615384615384;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m45" source="dblife" target="repo" value="job_id" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.6884615384615385;exitPerimeter=0;entryX=0.5;entryY=0.697986577181208;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m46" source="repo" target="p1" value="job_id" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7125279642058165;exitPerimeter=0;entryX=0.5;entryY=0.7125279642058165;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m48" source="p1" target="repo" value="ReviewRepository.replace(id, issues); DialogRepository.save_analysis(id, types, noise, processed)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7416107382550335;exitPerimeter=0;entryX=0.5;entryY=0.7416107382550335;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m49" source="repo" target="dblife" value="DELETE/INSERT ReviewItem; UPDATE Dialog; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.756152125279642;exitPerimeter=0;entryX=0.5;entryY=0.7484615384615385;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m50" source="dblife" target="repo" value="OK (единый checkpoint)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.7634615384615384;exitPerimeter=0;entryX=0.5;entryY=0.7706935123042505;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m51" source="repo" target="p1" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.785234899328859;exitPerimeter=0;entryX=0.5;entryY=0.785234899328859;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m54" source="p1" target="repo" value="ReviewRepository.has_for_batch(batch_id)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8288590604026845;exitPerimeter=0;entryX=0.5;entryY=0.8288590604026845;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m55" source="repo" target="dblife" value="SELECT ReviewItem JOIN BatchDialog" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.843400447427293;exitPerimeter=0;entryX=0.5;entryY=0.8384615384615385;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m56" source="dblife" target="repo" value="exists" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8534615384615385;exitPerimeter=0;entryX=0.5;entryY=0.8579418344519015;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m57" source="repo" target="p1" value="bool" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.87248322147651;exitPerimeter=0;entryX=0.5;entryY=0.87248322147651;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m58" source="p1" target="repo" value="BatchRepository.set_status(id, completed | needs_review)" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.8870246085011185;exitPerimeter=0;entryX=0.5;entryY=0.8870246085011185;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m59" source="repo" target="dblife" value="UPDATE Batch; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.901565995525727;exitPerimeter=0;entryX=0.5;entryY=0.8984615384615384;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m60" source="dblife" target="repo" value="OK" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9134615384615384;exitPerimeter=0;entryX=0.5;entryY=0.9161073825503355;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m61" source="repo" target="p1" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.930648769574944;exitPerimeter=0;entryX=0.5;entryY=0.930648769574944;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m62" source="p1" target="dispatch" value="None" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.9451901565995525;exitPerimeter=0;entryX=0.5;entryY=0.9451901565995525;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m63" source="dispatch" target="redis" value="ACK задачи" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.959731543624161;exitPerimeter=0;entryX=0.5;entryY=0.959731543624161;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note64" value="PO получает итог через GET /batches/{batch_id} (часть 1). При сбое модели — retry, checkpoint сохранён." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=1;fillColor=#FDF5E8;strokeColor=#B97815;fontColor=#18364D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="15" y="2689" width="2585" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

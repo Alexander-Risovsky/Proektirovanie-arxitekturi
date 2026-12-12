@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram name="C3 · Backend API" id="rDss_MvGp5mSksXVcZMo">
+    <mxGraphModel dx="2281" dy="1281" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1140" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4z316fhQlVPKDDkp-6Le-3" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FAFCFE;strokeColor=#B97815;dashed=1;dashPattern=9 6;strokeWidth=3;align=right;verticalAlign=top;spacingRight=17;spacingLeft=17;spacingTop=8;fontSize=17;fontStyle=1;fontColor=#18364D;fontFamily=DejaVu Sans;connectable=0;" value="Backend API [Container Boundary]" vertex="1">
+          <mxGeometry height="680" width="1340" x="55" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-4" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#165A8D;strokeColor=#165A8D;strokeWidth=1.7;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Web UI&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Container: SPA] React + TS&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Импорт, обзор, ручные операции&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="340" x="90" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-5" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#165A8D;strokeColor=#165A8D;strokeWidth=1.7;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;MCP Gateway&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Container: Server] MCP SDK&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Поиск, фактура, статус&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="340" x="610" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-6" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#B97815;strokeWidth=4;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Batch Router&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] FastAPI APIRouter&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Импорт и статус батча&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-01&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="110" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-7" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Opportunity Router&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] FastAPI APIRouter&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Поиск, карточка, Evidence,&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;статус, merge/split&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-08–11&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="340" x="610" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-8" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#B97815;strokeWidth=4;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Access Control&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] FastAPI Depends&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Проверка токена PO&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;NFR-04&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="290" x="1070" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-9" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#B97815;strokeWidth=4;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Batch Service&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] Python&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Регистрирует Batch и файл,&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;управляет запуском&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-01&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="300" x="110" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-10" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Opportunity Service&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] Python&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Чтение, статус, merge/split,&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;история и ручной разбор&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-07–11&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="340" x="610" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-11" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#B97815;strokeWidth=4;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Task Publisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] Celery&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Публикует цепочку задач&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-01&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="300" x="110" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-12" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#B97815;strokeWidth=4;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Repositories / UoW&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] SQLAlchemy&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Запросы и сохранение;&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;границы транзакций&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-01, FR-07–11&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="340" x="610" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-13" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Domain Model &amp;amp; Rules&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Component] Python&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Инварианты связей, статусы,&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;правила расчёта показателей&lt;/div&gt;&lt;div style=&quot;font-size:14px&quot;&gt;&lt;b&gt;FR-07, FR-10–11&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="290" x="1070" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-14" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#165A8D;strokeColor=#165A8D;strokeWidth=1.7;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=16;spacing=6;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Message Broker&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Container] Redis&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Очередь Celery&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="110" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-15" parent="1" style="rounded=0;arcSize=7;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#165A8D;strokeColor=#083F75;strokeWidth=1.7;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=16;spacing=6;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;" value="&lt;div style=&quot;font-size:21px&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;[Container] PostgreSQL&lt;/div&gt;&lt;div style=&quot;font-size:16px&quot;&gt;Файлы, данные, состояние&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="610" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-16" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-6" value="Загрузка файла, прогресс&lt;br&gt;[HTTPS / REST]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-17" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.20588235294117646;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-7" value="Обзор, merge/split&lt;br&gt;[HTTPS / REST]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="5" y="-35" as="offset" />
+            <Array as="points">
+              <mxPoint x="530" y="155" />
+              <mxPoint x="530" y="282" />
+              <mxPoint x="680" y="282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-18" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-5" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.7058823529411765;exitY=1.0;exitPerimeter=0;entryX=0.7058823529411765;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-7" value="Поиск, фактура, статус&lt;br&gt;[HTTP(S) / REST]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-19" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.20833333333333334;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-8" value="Проверяет доступ [Depends]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" as="offset" />
+            <Array as="points">
+              <mxPoint x="455" y="350" />
+              <mxPoint x="455" y="305" />
+              <mxPoint x="1215" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-20" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-8" value="Доступ&lt;br&gt;[Depends]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-21" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-9" value="Импорт и прогресс&lt;br&gt;[Python / in-process]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-22" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-10" value="Операции с возможностями&lt;br&gt;[Python / in-process]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-23" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-9" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-11" value="Запускает chain&lt;br&gt;[Python / in-process]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-0.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-24" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-9" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.48148148148148145;exitPerimeter=0;entryX=0.0;entryY=0.496;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-12" value="Batch, файл, прогресс&lt;br&gt;[Python / in-process]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="6.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="505" y="600" />
+              <mxPoint x="505" y="837" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-25" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-12" value="Запросы и транзакции&lt;br&gt;[Python / in-process]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-0.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-26" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.4962962962962963;exitPerimeter=0;entryX=0.0;entryY=0.4962962962962963;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-13" value="Правила&lt;br&gt;[Python]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-27" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-11" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-14" value="Публикует задачи&lt;br&gt;[Celery / Redis TCP]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4z316fhQlVPKDDkp-6Le-28" edge="1" parent="1" source="4z316fhQlVPKDDkp-6Le-12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.8;fontColor=#18364D;fontFamily=DejaVu Sans;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="4z316fhQlVPKDDkp-6Le-15" value="Читает и сохраняет&lt;br&gt;[SQL / TCP]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="Янтарный контур: компоненты выбранного среза UC-01 (FR-01–05)." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontColor=#18364D;fontSize=15;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="55" y="1090" width="1330" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
