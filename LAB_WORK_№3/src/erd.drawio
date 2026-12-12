@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ERD · Import and Pass 1" id="ERDImportandPass1">
+    <mxGraphModel dx="343" dy="181" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1270" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=27;fontStyle=1;" value="ERD · PostgreSQL · UC-01 (FR-01–05)" vertex="1">
+          <mxGeometry height="35" width="1700" x="35" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=15;" value="PK — первичный ключ; FK — внешний ключ; NN — NOT NULL; NULL — необязательное поле; UQ — уникальность (составные ключи внизу)." vertex="1">
+          <mxGeometry height="35" width="1720" x="35" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;Batch · batches&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;batch_key : varchar(200) · NN&lt;br&gt;file_hash : varchar(64) · NN&lt;br&gt;content : bytea · NN&lt;br&gt;status : varchar(30) · NN&lt;br&gt;error : text · NULL&lt;br&gt;UQ(batch_key, file_hash)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="216" width="340" x="320" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="dialog" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;background-color: rgb(22, 90, 141); color: white; font-size: 17px; font-weight: bold; text-align: center; padding: 8px 4px;&quot;&gt;Dialog · dialogs&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: left; padding: 6px 12px; color: rgb(24, 54, 77); font-size: 15px;&quot;&gt;id : integer · PK NN UQ&lt;br&gt;batch_id : varchar(200) · FK NN&lt;br&gt;content_hash : varchar(64) · NN&lt;br&gt;business_id : varchar(200) · NN&lt;br&gt;segment : varchar(200) · NULL&lt;br&gt;types : json · NN&lt;br&gt;noise : boolean · NN&lt;br&gt;status : varchar(30) · NN&lt;br&gt;UQ(batch_key, sample_id, content_hash)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="288" width="400" x="860" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;ReviewItem · review_items&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;dialog_id : integer · FK NN&lt;br&gt;reason : varchar(60) · NN&lt;br&gt;payload : json · NN&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="144" width="390" x="1360" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="message" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;Message · messages&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;dialog_id : integer · FK NN&lt;br&gt;position : integer · NN&lt;br&gt;author : varchar(30) · NN&lt;br&gt;text : text · NN&lt;br&gt;UQ(dialog_id, position)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="192" width="320" x="440" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="evidence" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;Evidence · evidence&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;message_id : integer · FK NN&lt;br&gt;start : integer · NN&lt;br&gt;end : integer · NN&lt;br&gt;quote : text · NN&lt;br&gt;source : varchar(30) · NN&lt;br&gt;csm_experience : varchar(30) · NULL&lt;br&gt;quality : varchar(20) · NN&lt;br&gt;confidence : float · NN&lt;br&gt;severity : varchar(20) · NN&lt;br&gt;taxonomy_tags : json · NN&lt;br&gt;taxonomy_version : varchar(40) · NN&lt;br&gt;UQ(message_id, start, end)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="360" width="425" x="40" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="job" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;Job · jobs&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;dialog_id : integer · FK NN&lt;br&gt;situation : text · NN&lt;br&gt;desired_progress : text · NN&lt;br&gt;confidence : float · NN&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="168" width="400" x="840" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="je" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;JobEvidence · job_evidence&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;job_id : integer · PK FK NN&lt;br&gt;evidence_id : integer · PK FK NN&lt;br&gt;UQ(job_id, evidence_id)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="120" width="380" x="640" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="sol" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;rounded=0;fillColor=#E7F1F8;strokeColor=#5B8EAF;strokeWidth=1.7;align=center;verticalAlign=top;spacing=0;overflow=fill;fontSize=15;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;line-height:24px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#165A8D;color:white;font-size:17px;font-weight:bold;text-align:center;padding:8px 4px&quot;&gt;ProposedSolution · proposed_solutions&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;padding:6px 12px;color:#18364D;font-size:15px&quot;&gt;id : integer · PK NN UQ&lt;br&gt;job_id : integer · FK NN&lt;br&gt;text : text · NN&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="120" width="390" x="1360" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" edge="1" parent="1" source="batch" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitDx=0;exitDy=0;entryX=-0.003;entryY=0.323;entryDx=0;entryDy=0;entryPerimeter=0;endSize=7;" target="dialog" value="1 : 0..*">
+          <mxGeometry relative="1" x="0.006" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="760" y="220" />
+            </Array>
+            <mxPoint x="830" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel2" edge="1" parent="1" source="dialog" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="review" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel3" edge="1" parent="1" source="dialog" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8;exitPerimeter=0;entryX=1;entryY=0.15;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;" target="message" value="1 : 1..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points">
+              <mxPoint x="805" y="355" />
+              <mxPoint x="805" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel4" edge="1" parent="1" source="dialog" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="job" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel5" edge="1" parent="1" source="message" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.7;entryY=0;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="evidence" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points">
+              <mxPoint x="600" y="755" />
+              <mxPoint x="338" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel6" edge="1" parent="1" source="evidence" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.6;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="je" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel7" edge="1" parent="1" source="job" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;exitPerimeter=0;entryX=0.83;entryY=0;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;" target="je" value="1 : 1..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel8" edge="1" parent="1" source="job" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#506274;strokeWidth=1.6;fontColor=#18364D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="sol" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-13" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="foot" parent="1" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#18364D;fontSize=16;" value="BatchDialog и JobEvidence реализуют M:N. Составные UQ предотвращают повторный импорт и дублирование связей." vertex="1">
+          <mxGeometry height="35" width="1700" x="35" y="1215" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
